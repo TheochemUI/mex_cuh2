@@ -1,8 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(cuh2_mex
-    VERSION 0.2.0
-    LANGUAGES C CXX Fortran
-)
+project(cuh2_mex LANGUAGES C CXX Fortran)
 
 option(CUH2_OCTAVE "Build for GNU Octave in place of MATLAB" OFF)
 
