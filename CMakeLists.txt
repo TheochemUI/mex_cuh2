@@ -54,6 +54,12 @@ else()
 
     matlab_add_mex(NAME cuh2_mex SRC src/cuh2_mex.c LINK_TO fortcuh2)
 
+    # MATLAB comes with its own C++ library and refuses a MEX file that needs
+    # the newer one of a recent compiler.
+    target_link_options(cuh2_mex PRIVATE
+        $<$<CXX_COMPILER_ID:GNU>:-static-libstdc++;-static-libgcc>
+    )
+
     add_test(NAME cuh2_mex
         COMMAND ${Matlab_MAIN_PROGRAM} -batch
             "addpath(${_paths}); assertSuccess(runtests('test_cuh2_mex'))"
