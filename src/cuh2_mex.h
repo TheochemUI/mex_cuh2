@@ -7,14 +7,17 @@
 #ifndef CUH2_MEX_H_
 #define CUH2_MEX_H_
 
-#include <stdlib.h>
-#include <stdio.h>
+#include <math.h>
+#include <stdint.h>
 
 #include "mex.h"
 
+/* maxatoms in src/fortran/eam_dat.f90, the size of the kernel's arrays */
+#define CUH2_MAX_ATOMS 500
+
 /* Fortran ISO_C_BINDING function */
-extern void c_force_eam(int *natms, int ndim, double *box, double *R, double *F,
-                        double *U);
+extern void c_force_eam(const int *natms, int ndim, const double *box,
+                        const double *R, double *F, double *U);
 
 /* Entry point for MATLAB */
 void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[]);
