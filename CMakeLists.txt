@@ -26,6 +26,9 @@ target_compile_options(fortcuh2 PRIVATE
 
 enable_testing()
 set(_paths "'${PROJECT_BINARY_DIR}', '${PROJECT_SOURCE_DIR}/tests'")
+# A STOP in the potential ends the program with exit code 0, also in the middle
+# of the tests, so they pass only when this line is printed after them.
+set(_done "cuh2_mex: all tests ran")
 
 if(CUH2_OCTAVE)
     find_program(MKOCTFILE mkoctfile REQUIRED)
@@ -47,7 +50,7 @@ if(CUH2_OCTAVE)
 
     add_test(NAME cuh2_mex
         COMMAND ${OCTAVE} --no-init-file
-            --eval "addpath(${_paths}); test_cuh2_mex"
+            --eval "addpath(${_paths}); test_cuh2_mex; disp('${_done}')"
     )
 else()
     find_package(Matlab REQUIRED COMPONENTS MX_LIBRARY MAIN_PROGRAM)
@@ -62,6 +65,7 @@ else()
 
     add_test(NAME cuh2_mex
         COMMAND ${Matlab_MAIN_PROGRAM} -batch
-            "addpath(${_paths}); assertSuccess(runtests('test_cuh2_mex'))"
+            "addpath(${_paths}); assertSuccess(runtests('test_cuh2_mex')); disp('${_done}')"
     )
 endif()
+set_tests_properties(cuh2_mex PROPERTIES PASS_REGULAR_EXPRESSION "${_done}")

@@ -65,3 +65,5 @@ jobs:
         with:
           report_paths: 'test-results/results.xml'
           annotate_only: true
+          # A STOP in the potential ends MATLAB with exit code 0 and no report
+          require_tests: true
